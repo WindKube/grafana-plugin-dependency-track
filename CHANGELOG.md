@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 (2026-12-11)
+
+Fixes for the plugin catalog review.
+
+- Retry backoff jitter uses `crypto/rand` instead of `math/rand/v2` (gosec G404).
+- The archive is unsigned until Grafana grants the plugin a signature level, replacing the private signature for `http://localhost:3000/`.
+- Dev dependencies `cross-spawn` and `websocket-driver` are updated for CVE-2026-137197, CVE-2026-137198, CVE-2026-137199, CVE-2026-140000, CVE-2026-140001, CVE-2026-140002, CVE-2026-144302 and CVE-2026-144303.
+
 ## 1.0.0 (2026-11-26)
 
 Initial release for Grafana 13 and Dependency-Track 5.x.
