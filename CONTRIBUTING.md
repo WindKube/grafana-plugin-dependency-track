@@ -99,7 +99,7 @@ Run it after UI changes, check the images, and commit them. The README links to 
 
 ## Pull requests
 
-CI runs typecheck, lint, jest, golangci-lint, Go tests, the backend build, the full plugin validator, the Grafana API compatibility check and Playwright e2e tests against the supported Grafana versions. Keep it green.
+CI runs typecheck, lint, jest, golangci-lint, gosec, Go tests, the backend build, the full plugin validator, the Grafana API compatibility check and Playwright e2e tests against the supported Grafana versions. Keep it green.
 
 Dependencies are updated by Renovate.
 
