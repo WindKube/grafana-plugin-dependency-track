@@ -2,11 +2,12 @@ package dtrack
 
 import (
 	"context"
+	"crypto/rand"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
-	"math/rand/v2"
+	"math/big"
 	"net"
 	"net/http"
 	"net/url"
@@ -303,7 +304,11 @@ func isTimeout(err error) bool {
 
 func (c *Client) backoff(attempt int) time.Duration {
 	d := min(c.retryWait<<min(attempt-1, 10), maxRetryWait)
-	return d + rand.N(d/2+1)
+	jitter, err := rand.Int(rand.Reader, big.NewInt(int64(d/2+1)))
+	if err != nil {
+		return d
+	}
+	return d + time.Duration(jitter.Int64())
 }
 
 func sleep(ctx context.Context, d time.Duration) error {

@@ -99,7 +99,7 @@ Run it after UI changes, check the images, and commit them. The README links to 
 
 ## Pull requests
 
-CI runs typecheck, lint, jest, golangci-lint, Go tests, the backend build, the full plugin validator, the Grafana API compatibility check and Playwright e2e tests against the supported Grafana versions. Keep it green.
+CI runs typecheck, lint, jest, golangci-lint, gosec, Go tests, the backend build, the full plugin validator, the Grafana API compatibility check and Playwright e2e tests against the supported Grafana versions. Keep it green.
 
 Dependencies are updated by Renovate.
 
@@ -107,11 +107,11 @@ Dependencies are updated by Renovate.
 
 Releases are built, signed and attested by `.github/workflows/release.yml`. Signing needs a Grafana Cloud access policy token with the `plugins:write` scope in the `GRAFANA_ACCESS_POLICY_TOKEN` repository secret.
 
-Until Grafana approves the plugin for the community signature level, the signing service only issues private signatures, which need root URLs. The `sign` script in `package.json` therefore signs for `http://localhost:3000/`, which covers CI and releases. Once the community level is granted, remove `--rootUrls` from that script. It lives there rather than in `release.yml` because `grafana/plugin-actions` passes `sign_root_urls` to pnpm after a literal `--`, so `sign-plugin` never sees it.
+A public plugin can only be signed after Grafana reviews it and grants it a signature level, and a first submission may be unsigned ([Sign a plugin](https://grafana.com/developers/plugin-tools/publish-a-plugin/sign-a-plugin#sign-a-public-plugin), [FAQ](https://grafana.com/developers/plugin-tools/publish-a-plugin/publish-faqs#do-all-plugins-require-signatures)). CI and releases therefore build unsigned archives until the `GRAFANA_SIGNATURE_LEVEL_GRANTED` repository variable is set to `true`. Set it once grafana.com shows the granted level; from then on they sign at that level. Never sign with `--rootUrls`: that produces a private signature, which the catalog rejects.
 
 1. Bump `version` in `package.json` and move the `Unreleased` entries in `CHANGELOG.md` under that version.
 2. Merge to `main`, then tag the commit: `git tag v1.0.0 && git push origin v1.0.0`.
-3. The workflow creates a draft GitHub release with the signed archive and its `.sha1`. Publish it, then submit both asset links under **My Plugins → Submit Plugin** on grafana.com.
+3. The workflow creates a draft GitHub release with the archive and its `.sha1`. Publish it, then submit both asset links on grafana.com under **My Plugins**: **Submit New Plugin** the first time, **Submit Update** afterwards.
 
 To run the plugin validator locally, build the archive the way CI does and run:
 
