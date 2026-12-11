@@ -1,4 +1,0 @@
-[[IgnoredVulns]]
-id = "GHSA-x8j4-g9rr-8j87"
-ignoreUntil = 2027-03-31
-reason = "CVE-2026-139998 in react-router 6.30.6, fixed only in 7.18.3+. It comes from @grafana/ui (react-router-dom-v5-compat) and the @grafana/scenes peer react-router-dom ^6.28.0, so it cannot be bumped here. The plugin does not bundle it: react-router is a webpack external served by Grafana at runtime."
