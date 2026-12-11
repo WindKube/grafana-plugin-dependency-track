@@ -19,7 +19,7 @@ jobs:
       has-e2e: ${{ steps.check-for-e2e.outputs.has-e2e }}
       has-backend: ${{ steps.check-for-backend.outputs.has-backend }}
     env:
-      HAS_SIGNING_TOKEN: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN != '' }}
+      SIGN_PLUGIN: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN != '' && vars.GRAFANA_SIGNATURE_LEVEL_GRANTED == 'true' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -90,7 +90,7 @@ jobs:
 
       - name: Sign plugin
         run: pnpm run sign
-        if: ${{ env.HAS_SIGNING_TOKEN == 'true' }}
+        if: ${{ env.SIGN_PLUGIN == 'true' }}
         env:
           GRAFANA_ACCESS_POLICY_TOKEN: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN }}
 
